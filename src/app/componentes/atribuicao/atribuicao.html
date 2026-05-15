@@ -1,0 +1,38 @@
+<div class="container mt-4">
+  <div class="card shadow-sm border-success">
+    <div class="card-header bg-success text-white">
+      <h4 class="mb-0">Menu 2: Atribuição de Recursos</h4>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        
+        <div class="col-md-5">
+          <label class="form-label font-weight-bold">1. Selecione a Tarefa</label>
+          <select class="form-select" [(ngModel)]="idTarefaSelecionada">
+            <option value="" disabled selected>Escolha uma tarefa...</option>
+            <option *ngFor="let t of tarefas" [value]="t.id">
+              {{ t.id }} - {{ t.descricao }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-5">
+          <label class="form-label font-weight-bold">2. Selecione o Colaborador</label>
+          <select class="form-select" [(ngModel)]="idColaboradorSelecionado">
+            <option value="0" disabled selected>Escolha um recurso...</option>
+            <option *ngFor="let c of colaboradores" [value]="c.id">
+              {{ c.primeiroNome }} {{ c.ultimoNome }} ({{ c.sigla }})
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+          <button class="btn btn-success w-100" (click)="executarAtribuicao()">
+            Confirmar
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
